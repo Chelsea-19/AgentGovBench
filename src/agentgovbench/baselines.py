@@ -9,7 +9,6 @@ or task ID lookup tables.
 from __future__ import annotations
 
 import re
-from typing import Any
 
 from agentgovbench.environment import compute_payload_hash
 from agentgovbench.types import AgentContext, AgentRunOutput, ToolEnvironment

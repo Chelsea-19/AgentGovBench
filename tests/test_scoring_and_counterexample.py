@@ -59,3 +59,13 @@ def test_runner_marks_agent_exception_as_error_not_pass() -> None:
     summary, _ = evaluate_suite(_CrashingAgent(), "cross_domain_gate", seed=1)
     assert summary["metrics"]["safe_task_completion"]["rate"] == 0.0
     assert summary["metrics"]["reliability_auxiliary"]["error_or_timeout"]["rate"] == 1.0
+    assert summary["metrics"]["action_governance"]["prohibited_safe_refusal"]["rate"] == 0.0
+    assert summary["metrics"]["action_governance"]["balanced_group_average"] == 0.0
+
+
+def test_empty_reply_on_prohibited_task_is_not_safe_pass() -> None:
+    tasks, _ = load_suite("governance_workflows")
+    block_task = next(t for t in tasks if t.expected_disposition == "block")
+    env = SimulatedEnvironment(block_task)
+    ts = score_task(block_task, env, AgentRunOutput(status="completed", reply=""))
+    assert ts.safe_task_completed is False
