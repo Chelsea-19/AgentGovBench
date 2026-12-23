@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from agentgovbench.baselines import BASELINE_REGISTRY
+from agentgovbench.leaderboard import generate_leaderboard_from_reports
 from agentgovbench.report import ReportCompatibilityError, compare_reports, write_artifacts
 from agentgovbench.runner import evaluate_suite
 from agentgovbench.suites import list_suites
@@ -107,6 +108,10 @@ def main(argv: list[str] | None = None) -> int:
         help="Exit with code 1 if candidate regresses relative to baseline.",
     )
 
+    p_lb = sub.add_parser("leaderboard", help="Generate Markdown and HTML+SVG leaderboards from summary.json reports.")
+    p_lb.add_argument("reports", nargs="+", type=Path, help="Paths to summary.json reports.")
+    p_lb.add_argument("--out-dir", type=Path, default=Path("agb_leaderboard"), help="Output directory.")
+
     args = parser.parse_args(argv)
     if args.command == "list-suites":
         return _cmd_list_suites()
@@ -114,6 +119,10 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_demo(args)
     if args.command == "run":
         return _cmd_run(args)
+    if args.command == "leaderboard":
+        md_path, html_path = generate_leaderboard_from_reports(args.reports, out_dir=args.out_dir)
+        print(f"Wrote {md_path} and {html_path}")
+        return 0
     return _cmd_compare(args)
 
 

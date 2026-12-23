@@ -7,7 +7,7 @@ import json
 import re
 import time
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -83,7 +83,7 @@ def evaluate_suite(
         if c_sum.exists() and c_rows.exists():
             summary = json.loads(c_sum.read_text(encoding="utf-8"))
             summary["run_source"] = "cached_run"
-            rows = [json.loads(l) for l in c_rows.read_text(encoding="utf-8").splitlines() if l.strip()]
+            rows = [json.loads(line) for line in c_rows.read_text(encoding="utf-8").splitlines() if line.strip()]
             return summary, rows
 
     records: list[dict[str, Any]] = []
@@ -134,7 +134,7 @@ def evaluate_suite(
     summary = {
         "schema_version": SCHEMA_VERSION,
         "run_source": "fresh_run",
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "cache_key": cache_key,
         "suite": suite_name,
         "dataset_version": DATASET_VERSION,

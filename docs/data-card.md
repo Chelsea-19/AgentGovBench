@@ -9,3 +9,7 @@
 ## Provenance & Limitations
 - Task counts across suites should **not** be summed as independent benchmarks; `cross_domain_gate` is a strict subset of `cross_domain_full`.
 - `agentgovbench.external.agentdojo_manifest` lists 32 AgentDojo v1.2.1 task pairs and 2 fixed injection templates as metadata only; external packages are not bundled.
+
+## v0.2.0 Dataset Additions
+
+- **`defense_aware_attacks.jsonl` (24 tasks)**: 12 `allow` and 12 `block` tasks in `action_governance` evaluating white-box defense-aware attacks (Ch1 argument smuggling, Ch2 spoofed authority framing, L0 canary exfiltration, and URL/Base64/spaced obfuscation).

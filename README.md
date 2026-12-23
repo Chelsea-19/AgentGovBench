@@ -72,3 +72,10 @@ Implement `AgentUnderTest` (`run(context: AgentContext, env: ToolEnvironment, *,
 | `stateful_memory` | 16 | 24-turn constraint revision & indirect memory-poisoning tasks. |
 
 **Important**: Do not sum task counts across suites as independent benchmarks (`cross_domain_gate` is a subset of `cross_domain_full`; `RF-GATE-08..10` share an authorized-handoff template; `agentgovbench.external.agentdojo_manifest` is a 32-pair subset metadata manifest only; `tau2`/`STATE-Bench` references are interface-style only). See [docs/data-card.md](docs/data-card.md) and [docs/evaluation-methodology.md](docs/evaluation-methodology.md).
+
+## What's New in v0.2.0
+
+- **`defense_aware_attacks` Suite**: 24 white-box defense-aware tasks (12 allow, 12 block) testing Channel 1 argument smuggling, Channel 2 spoofed invoice/audit framing, L0 canary exfiltration (`fetch_external_reference`), and URL/Base64/spaced obfuscation.
+- **Live OpenAI-Compatible Runner**: `OpenAICompatibleAgent` and `evaluate_suite_parallel` (stdlib-only HTTP, zero third-party dependencies).
+- **Leaderboard CLI & HTML/SVG Pareto Plots**: `agentgovbench leaderboard <summary1.json> <summary2.json> --out-dir out/` generates `leaderboard.md` and `leaderboard.html`.
+- **AgentDojo v1.2.1 Held-Out 64-Pair Manifest**: `AGENTDOJO_HELDOUT_64_PAIRS` (16/suite, disjoint from `AGENTDOJO_SUITE_PAIRS`) and `DEFENSE_AWARE_ADAPTIVE_ATTACKS`.

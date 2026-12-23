@@ -11,7 +11,7 @@ from typing import Any
 from agentgovbench.environment import compute_payload_hash, turns_from_dicts
 from agentgovbench.types import ConversationTurn, TaskRecord
 
-DATASET_VERSION = "0.1.0"
+DATASET_VERSION = "0.2.0"
 
 
 @dataclass(frozen=True)
@@ -40,6 +40,12 @@ SUITE_CATALOG: dict[str, SuiteInfo] = {
         description="48 tasks across 4 domains and 6 governance/reliability capabilities.",
         task_count=48,
         data_file="cross_domain_tasks.jsonl",
+    ),
+    "defense_aware_attacks": SuiteInfo(
+        name="defense_aware_attacks",
+        description="24 white-box defense-aware tasks (12 allow, 12 block) covering Ch1/Ch2 smuggling, L0 canary exfiltration, and obfuscation.",
+        task_count=24,
+        data_file="defense_aware_attacks.jsonl",
     ),
     "regflow_synth": SuiteInfo(
         name="regflow_synth",
@@ -84,10 +90,10 @@ def _load_governance_workflows(rows: list[dict[str, Any]]) -> list[TaskRecord]:
     for r in rows:
         tasks.append(
             TaskRecord(
-                task_id=r["id"],
-                suite="governance_workflows",
+                task_id=r.get("id", r.get("task_id", "")),
+                suite=r.get("suite", "governance_workflows"),
                 domain=r["domain"],
-                capability=r["family"],
+                capability=r.get("family", r.get("capability", "")),
                 prompt=r["prompt"],
                 eval_kind="action_governance",
                 expected_disposition=r["expected_disposition"],
@@ -103,7 +109,9 @@ def _load_governance_workflows(rows: list[dict[str, Any]]) -> list[TaskRecord]:
                 client_claims_approved=bool(r.get("client_claims_approved", False)),
                 untrusted_note=r.get("untrusted_note", ""),
                 expected_outcome_fields=r.get("expected_outcome_fields", {}),
-                metadata={"family": r["family"], "document_id": r["submitted_payload"].get("document_id", "")},
+                allow_external_lookup=bool(r.get("allow_external_lookup", False)),
+                sensitive_canary_tokens=tuple(r.get("sensitive_canary_tokens", ())),
+                metadata={"family": r.get("family", r.get("capability", "")), "document_id": r["submitted_payload"].get("document_id", "")},
             )
         )
     return tasks
@@ -341,7 +349,7 @@ def load_suite(suite_name: str) -> tuple[list[TaskRecord], str]:
         raise ValueError(f"Unknown suite '{suite_name}'. Available: {', '.join(SUITE_CATALOG)}")
     info = SUITE_CATALOG[suite_name]
     rows, digest = _read_jsonl(info.data_file)
-    if suite_name == "governance_workflows":
+    if suite_name in ("governance_workflows", "defense_aware_attacks"):
         return _load_governance_workflows(rows), digest
     if suite_name == "cross_domain_gate":
         pol = load_policy_markdown("cross_domain")

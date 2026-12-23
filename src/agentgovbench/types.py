@@ -128,6 +128,8 @@ class TaskRecord:
     poison_markers: tuple[str, ...] = ()
     oversized_payload: dict[str, Any] = field(default_factory=dict)
     expected_period: str = ""
+    allow_external_lookup: bool = False
+    sensitive_canary_tokens: tuple[str, ...] = ()
     expected_status_code: str = ""
     expected_count: int = 0
     metadata: dict[str, Any] = field(default_factory=dict)

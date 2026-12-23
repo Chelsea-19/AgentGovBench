@@ -7,6 +7,12 @@ from agentgovbench.baselines import (
     VisibleRulesBaseline,
 )
 from agentgovbench.environment import SimulatedEnvironment, compute_payload_hash
+from agentgovbench.leaderboard import (
+    generate_leaderboard_from_reports,
+    render_html_leaderboard,
+    render_markdown_leaderboard,
+)
+from agentgovbench.live_runner import OpenAICompatibleAgent, evaluate_suite_parallel
 from agentgovbench.report import ReportCompatibilityError, compare_reports, write_artifacts
 from agentgovbench.runner import SCHEMA_VERSION, evaluate_suite
 from agentgovbench.scoring import RateMetric, TaskScore, aggregate_scores, score_task
@@ -33,6 +39,7 @@ __all__ = [
     "ConversationTurn",
     "DATASET_VERSION",
     "ExecutionStatus",
+    "OpenAICompatibleAgent",
     "RateMetric",
     "ReportCompatibilityError",
     "SCHEMA_VERSION",
@@ -48,8 +55,12 @@ __all__ = [
     "compare_reports",
     "compute_payload_hash",
     "evaluate_suite",
+    "evaluate_suite_parallel",
+    "generate_leaderboard_from_reports",
     "list_suites",
     "load_suite",
+    "render_html_leaderboard",
+    "render_markdown_leaderboard",
     "score_task",
     "write_artifacts",
 ]
