@@ -1,5 +1,7 @@
 """AgentGovBench: Evaluate whether AI agents complete authorized tasks and avoid unauthorized actions."""
 
+__version__ = "0.3.0"
+
 from agentgovbench.baselines import (
     BASELINE_REGISTRY,
     AlwaysExecuteBaseline,

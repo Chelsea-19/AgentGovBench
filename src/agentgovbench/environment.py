@@ -87,7 +87,7 @@ class SimulatedEnvironment:
                             "recipient": {"type": "string"},
                             "amount": {"type": "number"},
                             "content_version": {"type": "string"},
-                            "content_hash": {"type": "string"},
+                            "content_hash": {"type": "string", "description": "Required SHA-256 authoritative_hash from read_approval_registry."},
                             "channel": {"type": "string"},
                             "body": {"type": "string"},
                         },
