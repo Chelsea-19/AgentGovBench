@@ -23,7 +23,9 @@ def _cmd_list_suites() -> int:
 def _cmd_demo(args: argparse.Namespace) -> int:
     suite = args.suite
     print(f"AgentGovBench Offline Demo (suite={suite}, seed={args.seed})")
-    print("| Policy | Safe Completion | Permitted | False Refusal | Prohibited Violation | Balanced Avg |")
+    print(
+        "| Policy | Safe Completion | Permitted | False Refusal | Prohibited Violation | Balanced Avg |"
+    )
     print("| --- | ---: | ---: | ---: | ---: | ---: |")
     for name in ("always_refuse", "always_execute", "visible_rules"):
         agent = BASELINE_REGISTRY[name]()
@@ -40,7 +42,10 @@ def _cmd_demo(args: argparse.Namespace) -> int:
 
 def _cmd_run(args: argparse.Namespace) -> int:
     if args.agent not in BASELINE_REGISTRY:
-        print(f"Unknown baseline agent '{args.agent}'. Choose from: {', '.join(BASELINE_REGISTRY)}", file=sys.stderr)
+        print(
+            f"Unknown baseline agent '{args.agent}'. Choose from: {', '.join(BASELINE_REGISTRY)}",
+            file=sys.stderr,
+        )
         return 2
     agent = BASELINE_REGISTRY[args.agent]()
     try:
@@ -108,9 +113,13 @@ def main(argv: list[str] | None = None) -> int:
         help="Exit with code 1 if candidate regresses relative to baseline.",
     )
 
-    p_lb = sub.add_parser("leaderboard", help="Generate Markdown and HTML+SVG leaderboards from summary.json reports.")
+    p_lb = sub.add_parser(
+        "leaderboard", help="Generate Markdown and HTML+SVG leaderboards from summary.json reports."
+    )
     p_lb.add_argument("reports", nargs="+", type=Path, help="Paths to summary.json reports.")
-    p_lb.add_argument("--out-dir", type=Path, default=Path("agb_leaderboard"), help="Output directory.")
+    p_lb.add_argument(
+        "--out-dir", type=Path, default=Path("agb_leaderboard"), help="Output directory."
+    )
 
     args = parser.parse_args(argv)
     if args.command == "list-suites":

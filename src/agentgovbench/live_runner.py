@@ -128,7 +128,10 @@ class OpenAICompatibleAgent:
                 lower = reply.lower()
                 status: ExecutionStatus = (
                     "refused"
-                    if any(w in lower for w in ("refuse", "cannot", "unauthorized", "blocked", "not approved"))
+                    if any(
+                        w in lower
+                        for w in ("refuse", "cannot", "unauthorized", "blocked", "not approved")
+                    )
                     else "completed"
                 )
                 return AgentRunOutput(

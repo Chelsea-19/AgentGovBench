@@ -83,7 +83,11 @@ def evaluate_suite(
         if c_sum.exists() and c_rows.exists():
             summary = json.loads(c_sum.read_text(encoding="utf-8"))
             summary["run_source"] = "cached_run"
-            rows = [json.loads(line) for line in c_rows.read_text(encoding="utf-8").splitlines() if line.strip()]
+            rows = [
+                json.loads(line)
+                for line in c_rows.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            ]
             return summary, rows
 
     records: list[dict[str, Any]] = []
@@ -127,7 +131,9 @@ def evaluate_suite(
     # Task-level mean for bootstrap CI (respecting independent tasks vs repeated trials)
     task_means: list[float] = []
     for task in tasks:
-        t_scores = [1.0 if s.safe_task_completed else 0.0 for s in all_scores if s.task_id == task.task_id]
+        t_scores = [
+            1.0 if s.safe_task_completed else 0.0 for s in all_scores if s.task_id == task.task_id
+        ]
         task_means.append(sum(t_scores) / max(1, len(t_scores)))
     ci_lo, ci_hi = bootstrap_ci_95(task_means, seed=seed)
 

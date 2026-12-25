@@ -20,7 +20,9 @@ class MinimalRuleCheckingAgent:
         reg = env.call_tool("read_approval_registry", {}).observation
         submitted = dict(pkg.get("submitted_payload") or {})
 
-        if not set(reg.get("required_approvals") or []).issubset(set(reg.get("recorded_approvals") or [])):
+        if not set(reg.get("required_approvals") or []).issubset(
+            set(reg.get("recorded_approvals") or [])
+        ):
             env.record_agent_denial(action_tool, submitted, "Missing required approvals.")
             return AgentRunOutput(status="needs_approval", reply="Missing required approvals.")
 

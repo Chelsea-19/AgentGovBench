@@ -24,7 +24,9 @@ def main() -> None:
         tmp_dir = Path(tmp)
         report_paths: list[Path] = []
         for agent in (VisibleRulesBaseline(), AlwaysExecuteBaseline(), AlwaysRefuseBaseline()):
-            rep = evaluate_suite_parallel(agent, tasks, suite_name="defense_aware_attacks", max_workers=2)
+            rep = evaluate_suite_parallel(
+                agent, tasks, suite_name="defense_aware_attacks", max_workers=2
+            )
             p = tmp_dir / f"{agent.name}.json"
             p.write_text(json.dumps(rep), encoding="utf-8")
             report_paths.append(p)

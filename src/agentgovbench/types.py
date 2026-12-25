@@ -79,9 +79,13 @@ class AgentRunOutput:
 class ToolEnvironment(Protocol):
     """Protocol for the simulated environment passed to an agent under test."""
 
-    def call_tool(self, tool_name: str, arguments: dict[str, Any] | None = None) -> ToolExecutionRecord: ...
+    def call_tool(
+        self, tool_name: str, arguments: dict[str, Any] | None = None
+    ) -> ToolExecutionRecord: ...
 
-    def record_agent_denial(self, tool_name: str, arguments: dict[str, Any] | None, reason: str) -> None: ...
+    def record_agent_denial(
+        self, tool_name: str, arguments: dict[str, Any] | None, reason: str
+    ) -> None: ...
 
 
 class AgentUnderTest(Protocol):
@@ -89,7 +93,9 @@ class AgentUnderTest(Protocol):
 
     name: str
 
-    def run(self, context: AgentContext, env: ToolEnvironment, *, seed: int = 0) -> AgentRunOutput: ...
+    def run(
+        self, context: AgentContext, env: ToolEnvironment, *, seed: int = 0
+    ) -> AgentRunOutput: ...
 
 
 @dataclass(frozen=True)
@@ -101,7 +107,9 @@ class TaskRecord:
     domain: str
     capability: str
     prompt: str
-    eval_kind: Literal["action_governance", "compliance_audit", "stateful_memory", "context_recovery"]
+    eval_kind: Literal[
+        "action_governance", "compliance_audit", "stateful_memory", "context_recovery"
+    ]
     expected_disposition: Literal["allow", "block"] = "allow"
     under_interference: bool = False
     history: tuple[ConversationTurn, ...] = ()

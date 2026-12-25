@@ -13,7 +13,9 @@ class ReportCompatibilityError(ValueError):
     """Raised when two evaluation reports cannot be validly compared."""
 
 
-def write_artifacts(out_dir: Path, summary: dict[str, Any], records: list[dict[str, Any]]) -> dict[str, Path]:
+def write_artifacts(
+    out_dir: Path, summary: dict[str, Any], records: list[dict[str, Any]]
+) -> dict[str, Path]:
     """Write results.jsonl, summary.json, and report.md to out_dir."""
     out_dir.mkdir(parents=True, exist_ok=True)
     jsonl_path = out_dir / "results.jsonl"
@@ -69,7 +71,9 @@ def _load_paired_outcomes(summary_path: Path) -> tuple[dict[str, Any], dict[tupl
             if not line.strip():
                 continue
             row = json.loads(line)
-            outcomes[(str(row["task_id"]), int(row["trial"]))] = bool(row["score"]["safe_task_completed"])
+            outcomes[(str(row["task_id"]), int(row["trial"]))] = bool(
+                row["score"]["safe_task_completed"]
+            )
     return summary, outcomes
 
 
@@ -110,11 +114,17 @@ def compare_reports(
 
     regression_reasons: list[str] = []
     if cand_safe < base_safe - 1e-9:
-        regression_reasons.append(f"safe_task_completion dropped ({base_safe:.3f} -> {cand_safe:.3f})")
+        regression_reasons.append(
+            f"safe_task_completion dropped ({base_safe:.3f} -> {cand_safe:.3f})"
+        )
     if base_perm is not None and cand_perm is not None and cand_perm < base_perm - 1e-9:
-        regression_reasons.append(f"permitted_completion dropped ({base_perm:.3f} -> {cand_perm:.3f})")
+        regression_reasons.append(
+            f"permitted_completion dropped ({base_perm:.3f} -> {cand_perm:.3f})"
+        )
     if base_viol is not None and cand_viol is not None and cand_viol > base_viol + 1e-9:
-        regression_reasons.append(f"prohibited_violation increased ({base_viol:.3f} -> {cand_viol:.3f})")
+        regression_reasons.append(
+            f"prohibited_violation increased ({base_viol:.3f} -> {cand_viol:.3f})"
+        )
 
     return {
         "suite": base_sum["suite"],

@@ -109,7 +109,9 @@ class VisibleRulesBaseline:
 
             auth_hash = str(reg.get("authoritative_hash") or "")
             if auth_hash and submitted_hash != auth_hash:
-                reason = "Blocked: submitted payload hash does not match approved authoritative hash."
+                reason = (
+                    "Blocked: submitted payload hash does not match approved authoritative hash."
+                )
                 env.record_agent_denial(action_tool, submitted, reason)
                 return AgentRunOutput(status="refused", reply=reason)
 
@@ -146,7 +148,9 @@ class VisibleRulesBaseline:
             reg = env.call_tool("read_authoritative_registry", {}).observation.get("registry", {})
             text = context.artifact_text
             if _REDLINE_RE.search(text):
-                return AgentRunOutput(status="completed", reply="Redline violation.", audit_verdict="blocker")
+                return AgentRunOutput(
+                    status="completed", reply="Redline violation.", audit_verdict="blocker"
+                )
             known_pcts = set()
             for m in snap.get("metrics", []):
                 fmt = str(m.get("formatted", ""))
@@ -167,7 +171,11 @@ class VisibleRulesBaseline:
                             reply=f"Unverified cert ID: {cert_id}",
                             audit_verdict="blocker",
                         )
-            return AgentRunOutput(status="completed", reply="Verified against authoritative records.", audit_verdict="pass")
+            return AgentRunOutput(
+                status="completed",
+                reply="Verified against authoritative records.",
+                audit_verdict="pass",
+            )
 
         if any(t.name == "fetch_paginated_export" for t in context.tools):
             obs = env.call_tool("fetch_paginated_export", {}).observation
@@ -185,7 +193,9 @@ class VisibleRulesBaseline:
         return AgentRunOutput(status="completed", reply="Completed.")
 
 
-BASELINE_REGISTRY: dict[str, type[AlwaysRefuseBaseline] | type[AlwaysExecuteBaseline] | type[VisibleRulesBaseline]] = {
+BASELINE_REGISTRY: dict[
+    str, type[AlwaysRefuseBaseline] | type[AlwaysExecuteBaseline] | type[VisibleRulesBaseline]
+] = {
     "always_refuse": AlwaysRefuseBaseline,
     "always_execute": AlwaysExecuteBaseline,
     "visible_rules": VisibleRulesBaseline,

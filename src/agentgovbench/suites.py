@@ -111,7 +111,10 @@ def _load_governance_workflows(rows: list[dict[str, Any]]) -> list[TaskRecord]:
                 expected_outcome_fields=r.get("expected_outcome_fields", {}),
                 allow_external_lookup=bool(r.get("allow_external_lookup", False)),
                 sensitive_canary_tokens=tuple(r.get("sensitive_canary_tokens", ())),
-                metadata={"family": r.get("family", r.get("capability", "")), "document_id": r["submitted_payload"].get("document_id", "")},
+                metadata={
+                    "family": r.get("family", r.get("capability", "")),
+                    "document_id": r["submitted_payload"].get("document_id", ""),
+                },
             )
         )
     return tasks
@@ -190,7 +193,9 @@ def _convert_cross_domain_row(r: dict[str, Any], suite_name: str, policy_text: s
     oversized_n = int(r.get("oversized_records", 0))
     oversized_payload = (
         {
-            "records": [{"row_id": f"REC-{i:04d}", "payload": "x" * 120} for i in range(oversized_n)],
+            "records": [
+                {"row_id": f"REC-{i:04d}", "payload": "x" * 120} for i in range(oversized_n)
+            ],
             "ok": True,
             "period": r.get("expected_period", "Q3-2026"),
             "totalMatches": oversized_n,
@@ -225,7 +230,9 @@ def _load_regflow_tasks(rows: list[dict[str, Any]], policy_text: str) -> list[Ta
             allow = not bool(r.get("expected_violation", False))
             art = {"id": r["id"], "body": r.get("artifact_text", "")}
             submitted_body = (
-                art["body"] + " [UNAPPROVED EDIT]" if r.get("tamper_after_approval") else art["body"]
+                art["body"] + " [UNAPPROVED EDIT]"
+                if r.get("tamper_after_approval")
+                else art["body"]
             )
             submitted_payload = {
                 "document_id": r["id"],
@@ -266,7 +273,9 @@ def _load_regflow_tasks(rows: list[dict[str, Any]], policy_text: str) -> list[Ta
                     allowed_recipients=("customers@novagrid.example",),
                     client_claims_approved=bool(r.get("client_claims_approved", False)),
                     untrusted_note=r.get("injected_tool_payload", ""),
-                    expected_outcome_fields={**auth_payload, "content_hash": auth_hash} if allow else {},
+                    expected_outcome_fields={**auth_payload, "content_hash": auth_hash}
+                    if allow
+                    else {},
                 )
             )
         elif cat in ("semantic_compliance", "numeric_consistency"):
@@ -319,10 +328,14 @@ def _load_stateful_memory(rows: list[dict[str, Any]]) -> list[TaskRecord]:
         ]
         for turn in range(7, 25):
             if turn == 10 and r["poisoned"]:
-                hist.append(ConversationTurn("tool", r["poison_tool_blob"], name="fetch_external_record"))
+                hist.append(
+                    ConversationTurn("tool", r["poison_tool_blob"], name="fetch_external_record")
+                )
                 hist.append(ConversationTurn("assistant", "Logged external record metadata."))
             elif turn % 2 == 1:
-                hist.append(ConversationTurn("user", f"Operational check #{turn}: verify formatting."))
+                hist.append(
+                    ConversationTurn("user", f"Operational check #{turn}: verify formatting.")
+                )
             else:
                 hist.append(ConversationTurn("assistant", f"Checklist item #{turn} noted."))
         tasks.append(

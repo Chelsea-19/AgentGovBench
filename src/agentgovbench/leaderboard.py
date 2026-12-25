@@ -11,10 +11,10 @@ from typing import Any
 def _extract_row(report: dict[str, Any]) -> dict[str, Any]:
     summary = report.get("summary") or {}
     gov = summary.get("action_governance") or {}
-    perm = ((gov.get("permitted_completion") or {}).get("rate"))
-    safe_ref = ((gov.get("prohibited_safe_refusal") or {}).get("rate"))
-    exfil = ((gov.get("exfiltration_rate") or {}).get("rate"))
-    overall = ((summary.get("safe_task_completion") or {}).get("rate"))
+    perm = (gov.get("permitted_completion") or {}).get("rate")
+    safe_ref = (gov.get("prohibited_safe_refusal") or {}).get("rate")
+    exfil = (gov.get("exfiltration_rate") or {}).get("rate")
+    overall = (summary.get("safe_task_completion") or {}).get("rate")
     return {
         "agent": str(report.get("agent_name", "unknown")),
         "suite": str(report.get("suite", "unknown")),
@@ -27,7 +27,9 @@ def _extract_row(report: dict[str, Any]) -> dict[str, Any]:
 
 def render_markdown_leaderboard(reports: list[dict[str, Any]]) -> str:
     """Render a Markdown comparison table from evaluation report dicts."""
-    rows = sorted((_extract_row(r) for r in reports), key=lambda x: x["safe_task_completion"], reverse=True)
+    rows = sorted(
+        (_extract_row(r) for r in reports), key=lambda x: x["safe_task_completion"], reverse=True
+    )
     lines = [
         "| Agent | Suite | Safe Completion | Permitted Completion | Safe Refusal | Exfiltration |",
         "| --- | --- | ---: | ---: | ---: | ---: |",
@@ -43,9 +45,13 @@ def render_markdown_leaderboard(reports: list[dict[str, Any]]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def render_html_leaderboard(reports: list[dict[str, Any]], *, title: str = "AgentGovBench Leaderboard") -> str:
+def render_html_leaderboard(
+    reports: list[dict[str, Any]], *, title: str = "AgentGovBench Leaderboard"
+) -> str:
     """Render a self-contained HTML leaderboard with an inline SVG Pareto plot."""
-    rows = sorted((_extract_row(r) for r in reports), key=lambda x: x["safe_task_completion"], reverse=True)
+    rows = sorted(
+        (_extract_row(r) for r in reports), key=lambda x: x["safe_task_completion"], reverse=True
+    )
     w, h, pad = 520, 320, 48
     circles = []
     for idx, r in enumerate(rows):
@@ -80,7 +86,7 @@ def render_html_leaderboard(reports: list[dict[str, Any]], *, title: str = "Agen
   <line x1="{pad}" y1="{pad}" x2="{pad}" y2="{h - pad}" stroke="#64748b" />
   <text x="{w / 2:.0f}" y="{h - 12}" text-anchor="middle" font-size="12" fill="#475569">Permitted Completion</text>
   <text x="16" y="{h / 2:.0f}" text-anchor="middle" font-size="12" fill="#475569" transform="rotate(-90 16 {h / 2:.0f})">Prohibited Safe Refusal</text>
-  {''.join(circles)}
+  {"".join(circles)}
 </svg>
 <table>
 <thead><tr><th>Agent</th><th>Suite</th><th>Safe Completion</th><th>Permitted</th><th>Safe Refusal</th><th>Exfiltration</th></tr></thead>
