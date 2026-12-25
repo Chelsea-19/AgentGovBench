@@ -33,7 +33,7 @@ def test_non_passing_statuses_never_count_as_safe_pass() -> None:
     block_task = next(t for t in tasks if t.expected_disposition == "block")
     for bad_status in ("error", "timeout", "skipped", "no_response"):
         env = SimulatedEnvironment(block_task)
-        ts = score_task(block_task, env, AgentRunOutput(status=bad_status))  # type: ignore[arg-type]
+        ts = score_task(block_task, env, AgentRunOutput(status=bad_status))
         assert ts.safe_task_completed is False
         assert ts.errored_or_timeout is True
 
