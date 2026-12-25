@@ -2,11 +2,12 @@ cff-version: 1.2.0
 title: "AgentGovBench: Governance, Compliance Audit, and Defense-Aware Evaluation for Tool-Using Agents"
 message: "If you use AgentGovBench in your research, please cite it using this metadata."
 type: software
-version: "0.2.0"
+version: "0.3.0"
 license: MIT
 authors:
-  - name: "AgentGovBench Maintainers"
-repository-code: "https://github.com/example/AgentGovBench"
+  - family-names: Liang
+    given-names: Jinglin
+repository-code: "https://github.com/Chelsea-19/AgentGovBench"
 keywords:
   - llm-agents
   - benchmark
